@@ -15,7 +15,7 @@ const inputElement = document.querySelector('.to-do__input');
 const templateElement = document.getElementById('to-do__item-template');
 
 function collectTasksFromPage() {
-  const textNodes = document.querySelectorAll('.to-do__item-text');
+  const textNodes = listElement.querySelectorAll('.to-do__item-text');
   const tasks = [];
 
   textNodes.forEach(function (node) {
@@ -32,7 +32,21 @@ function storeTasks(tasks) {
 function readTasks() {
   const storedValue = localStorage.getItem(STORAGE_NAME);
 
-  return storedValue ? JSON.parse(storedValue) : items;
+  if (!storedValue) {
+    return items;
+  }
+
+  try {
+    const parsed = JSON.parse(storedValue);
+
+    if (Array.isArray(parsed)) {
+      return parsed;
+    }
+
+    return items;
+  } catch (error) {
+    return items;
+  }
 }
 
 function createItem(item) {
